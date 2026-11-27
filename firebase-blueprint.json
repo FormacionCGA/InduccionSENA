@@ -1,0 +1,236 @@
+{
+  "entities": {
+    "Ficha": {
+      "title": "Ficha de Formación SENA",
+      "description": "Grupo o ficha de formación administrado por un instructor para la jornada de inducción.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 20,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Código identificador único de la ficha."
+        },
+        "programName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "Nombre del programa de formación titulado o complementario."
+        },
+        "shift": {
+          "type": "string",
+          "enum": ["Diurna", "Nocturna", "Mixta", "Fin de semana"],
+          "description": "Jornada formativa asignada al grupo."
+        },
+        "environmentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Nombre o número del Ambiente de aprendizaje."
+        },
+        "instructorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Nombre del instructor responsable de la ficha."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID de Firebase Auth del instructor creador."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["activa", "archivada"],
+          "description": "Estado operativo de la ficha."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha y hora de creación en el servidor."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha y hora de última actualización en el servidor."
+        }
+      },
+      "required": [
+        "code",
+        "programName",
+        "shift",
+        "environmentName",
+        "instructorName",
+        "ownerUid",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InstructorProfile": {
+      "title": "Perfil de Instructor",
+      "description": "Perfil privado del instructor autenticado con Google para gestión de grupos.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID de autenticación del instructor."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Nombre visible del instructor."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Correo electrónico verificado del instructor."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Marca temporal de registro."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Marca temporal de última sesión."
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "EvaluationAttempt": {
+      "title": "Registro y Evaluación del Aprendiz",
+      "description": "Registro de ingreso directo por ficha y avance gamificado por niveles del aprendiz.",
+      "type": "object",
+      "properties": {
+        "attemptId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Identificador único de la sesión evaluativa."
+        },
+        "fichaCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 20,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Código de la ficha a la que pertenece el aprendiz."
+        },
+        "fichaProgram": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "Programa de formación de la ficha al momento del ingreso."
+        },
+        "fichaOwnerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID del instructor propietario de la ficha."
+        },
+        "learnerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Nombre completo del aprendiz."
+        },
+        "documentNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 25,
+          "pattern": "^[a-zA-Z0-9.\\-]+$",
+          "description": "Número de documento de identidad del aprendiz."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["en_progreso", "completado"],
+          "description": "Estado de avance en la evaluación por niveles."
+        },
+        "unlockedLevel": {
+          "type": "integer",
+          "description": "Último nivel desbloqueado (1 a 4)."
+        },
+        "completedLevels": {
+          "type": "integer",
+          "description": "Cantidad de niveles completados (0 a 4)."
+        },
+        "correctCount": {
+          "type": "integer",
+          "description": "Total de respuestas acertadas."
+        },
+        "totalQuestions": {
+          "type": "integer",
+          "description": "Total de casos evaluativos del recorrido."
+        },
+        "scorePercent": {
+          "type": "integer",
+          "description": "Porcentaje acumulado de dominio (0 a 100)."
+        },
+        "appropriationLevel": {
+          "type": "string",
+          "enum": ["En Curso", "Nivel Inicial", "En Proceso", "Apropiado", "Referente SENA"],
+          "description": "Clasificación diagnóstica de apropiación."
+        },
+        "badges": {
+          "type": "array",
+          "description": "Sellos institucionales obtenidos por nivel completado."
+        },
+        "axisScores": {
+          "type": "object",
+          "description": "Porcentaje de aciertos por cada uno de los cuatro ejes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha y hora de ingreso del aprendiz."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha y hora de última actualización."
+        }
+      },
+      "required": [
+        "attemptId",
+        "fichaCode",
+        "fichaProgram",
+        "fichaOwnerUid",
+        "learnerName",
+        "documentNumber",
+        "status",
+        "unlockedLevel",
+        "completedLevels",
+        "correctCount",
+        "totalQuestions",
+        "scorePercent",
+        "appropriationLevel",
+        "badges",
+        "axisScores",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/fichas/{fichaCode}": {
+      "schema": { "$ref": "#/entities/Ficha" },
+      "description": "Fichas de formación creadas por instructores."
+    },
+    "/fichas/{fichaCode}/attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/EvaluationAttempt" },
+      "description": "Registros de ingreso y resultados de evaluación por niveles de los aprendices de una ficha."
+    },
+    "/instructors/{instructorId}": {
+      "schema": { "$ref": "#/entities/InstructorProfile" },
+      "description": "Perfiles privados de instructores autenticados."
+    }
+  }
+}

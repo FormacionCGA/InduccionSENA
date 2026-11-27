@@ -1,0 +1,326 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'formacioncga2025@gmail.com';
+    }
+
+    function isValidFicha(data, fichaCode) {
+      return data.keys().hasAll([
+          'code',
+          'programName',
+          'shift',
+          'environmentName',
+          'instructorName',
+          'ownerUid',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'code',
+          'programName',
+          'shift',
+          'environmentName',
+          'instructorName',
+          'ownerUid',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.code is string &&
+        data.code.size() >= 3 &&
+        data.code.size() <= 20 &&
+        data.code.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.code == fichaCode &&
+        data.programName is string &&
+        data.programName.size() >= 2 &&
+        data.programName.size() <= 140 &&
+        data.shift in ['Diurna', 'Nocturna', 'Mixta', 'Fin de semana'] &&
+        data.environmentName is string &&
+        data.environmentName.size() >= 2 &&
+        data.environmentName.size() <= 100 &&
+        data.instructorName is string &&
+        data.instructorName.size() >= 2 &&
+        data.instructorName.size() <= 80 &&
+        data.ownerUid is string &&
+        data.ownerUid.size() >= 1 &&
+        data.ownerUid.size() <= 128 &&
+        data.status in ['activa', 'archivada'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidInstructorProfile(data, instructorId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'displayName', 'email', 'createdAt', 'updatedAt']) &&
+        data.uid is string &&
+        data.uid == instructorId &&
+        data.uid.size() >= 1 &&
+        data.uid.size() <= 128 &&
+        data.displayName is string &&
+        data.displayName.size() >= 2 &&
+        data.displayName.size() <= 80 &&
+        data.email is string &&
+        data.email.size() >= 3 &&
+        data.email.size() <= 160 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAxisScores(scores) {
+      return scores is map &&
+        scores.keys().hasAll(['identidad', 'derechos', 'convivencia', 'productiva']) &&
+        scores.keys().hasOnly(['identidad', 'derechos', 'convivencia', 'productiva']) &&
+        scores.identidad is int && scores.identidad >= 0 && scores.identidad <= 100 &&
+        scores.derechos is int && scores.derechos >= 0 && scores.derechos <= 100 &&
+        scores.convivencia is int && scores.convivencia >= 0 && scores.convivencia <= 100 &&
+        scores.productiva is int && scores.productiva >= 0 && scores.productiva <= 100;
+    }
+
+    function isValidBadgesList(badges) {
+      return badges is list &&
+        badges.size() <= 4 &&
+        badges.hasOnly(['identidad', 'derechos', 'convivencia', 'productiva']) &&
+        (badges.size() == 0 || badges[0] is string);
+    }
+
+    function isValidEvaluationAttempt(data, fichaCode, attemptId) {
+      return data.keys().hasAll([
+          'attemptId',
+          'fichaCode',
+          'fichaProgram',
+          'fichaOwnerUid',
+          'learnerName',
+          'documentNumber',
+          'status',
+          'unlockedLevel',
+          'completedLevels',
+          'correctCount',
+          'totalQuestions',
+          'scorePercent',
+          'appropriationLevel',
+          'badges',
+          'axisScores',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'attemptId',
+          'fichaCode',
+          'fichaProgram',
+          'fichaOwnerUid',
+          'learnerName',
+          'documentNumber',
+          'status',
+          'unlockedLevel',
+          'completedLevels',
+          'correctCount',
+          'totalQuestions',
+          'scorePercent',
+          'appropriationLevel',
+          'badges',
+          'axisScores',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.attemptId is string &&
+        data.attemptId.size() >= 8 &&
+        data.attemptId.size() <= 64 &&
+        data.attemptId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.attemptId == attemptId &&
+        data.fichaCode is string &&
+        data.fichaCode.size() >= 3 &&
+        data.fichaCode.size() <= 20 &&
+        data.fichaCode.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.fichaCode == fichaCode &&
+        data.fichaProgram is string &&
+        data.fichaProgram.size() >= 2 &&
+        data.fichaProgram.size() <= 140 &&
+        data.fichaOwnerUid is string &&
+        data.fichaOwnerUid.size() >= 1 &&
+        data.fichaOwnerUid.size() <= 128 &&
+        data.learnerName is string &&
+        data.learnerName.size() >= 2 &&
+        data.learnerName.size() <= 100 &&
+        data.documentNumber is string &&
+        data.documentNumber.size() >= 4 &&
+        data.documentNumber.size() <= 25 &&
+        data.documentNumber.matches('^[a-zA-Z0-9.\\-]+$') &&
+        data.status in ['en_progreso', 'completado'] &&
+        data.unlockedLevel is int &&
+        data.unlockedLevel >= 1 &&
+        data.unlockedLevel <= 4 &&
+        data.completedLevels is int &&
+        data.completedLevels >= 0 &&
+        data.completedLevels <= 4 &&
+        data.correctCount is int &&
+        data.correctCount >= 0 &&
+        data.correctCount <= 12 &&
+        data.totalQuestions is int &&
+        data.totalQuestions >= 1 &&
+        data.totalQuestions <= 12 &&
+        data.scorePercent is int &&
+        data.scorePercent >= 0 &&
+        data.scorePercent <= 100 &&
+        data.appropriationLevel in ['En Curso', 'Nivel Inicial', 'En Proceso', 'Apropiado', 'Referente SENA'] &&
+        isValidBadgesList(data.badges) &&
+        isValidAxisScores(data.axisScores) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    match /fichas/{fichaCode} {
+      allow get: if isValidId(fichaCode) && (
+        (resource != null && existing().status == 'activa') ||
+        (isVerifiedUser() && (resource == null || existing().ownerUid == request.auth.uid || isAdmin()))
+      );
+
+      allow list: if isVerifiedUser() && (
+        resource.data.ownerUid == request.auth.uid || isAdmin()
+      );
+
+      allow create: if isVerifiedUser() &&
+        isValidId(fichaCode) &&
+        isValidFicha(incoming(), fichaCode) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser() &&
+        isValidId(fichaCode) &&
+        isValidFicha(incoming(), fichaCode) &&
+        (existing().ownerUid == request.auth.uid || isAdmin()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().code == existing().code &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'programName',
+            'shift',
+            'environmentName',
+            'instructorName',
+            'status',
+            'updatedAt'
+          ])
+        );
+
+      allow delete: if isValidId(fichaCode) &&
+        isVerifiedUser() &&
+        (existing().ownerUid == request.auth.uid || isAdmin());
+
+      match /attempts/{attemptId} {
+        allow get: if isValidId(fichaCode) &&
+          isValidId(attemptId) &&
+          isVerifiedUser() &&
+          (existing().fichaOwnerUid == request.auth.uid || isAdmin());
+
+        allow list: if isVerifiedUser() &&
+          (resource.data.fichaOwnerUid == request.auth.uid || isAdmin());
+
+        allow create: if isValidId(fichaCode) &&
+          isValidId(attemptId) &&
+          isValidEvaluationAttempt(incoming(), fichaCode, attemptId) &&
+          incoming().status == 'en_progreso' &&
+          incoming().unlockedLevel == 1 &&
+          incoming().completedLevels == 0 &&
+          incoming().correctCount == 0 &&
+          incoming().scorePercent == 0 &&
+          incoming().badges.size() == 0 &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          exists(/databases/$(database)/documents/fichas/$(fichaCode)) &&
+          get(/databases/$(database)/documents/fichas/$(fichaCode)).data.status == 'activa' &&
+          incoming().fichaOwnerUid == get(/databases/$(database)/documents/fichas/$(fichaCode)).data.ownerUid &&
+          incoming().fichaProgram == get(/databases/$(database)/documents/fichas/$(fichaCode)).data.programName;
+
+        allow update: if isValidId(fichaCode) &&
+          isValidId(attemptId) &&
+          isValidEvaluationAttempt(incoming(), fichaCode, attemptId) &&
+          existing().status == 'en_progreso' &&
+          incoming().attemptId == existing().attemptId &&
+          incoming().fichaCode == existing().fichaCode &&
+          incoming().fichaProgram == existing().fichaProgram &&
+          incoming().fichaOwnerUid == existing().fichaOwnerUid &&
+          incoming().learnerName == existing().learnerName &&
+          incoming().documentNumber == existing().documentNumber &&
+          incoming().totalQuestions == existing().totalQuestions &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().unlockedLevel >= existing().unlockedLevel &&
+          incoming().completedLevels >= existing().completedLevels &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'status',
+            'unlockedLevel',
+            'completedLevels',
+            'correctCount',
+            'scorePercent',
+            'appropriationLevel',
+            'badges',
+            'axisScores',
+            'updatedAt'
+          ]);
+
+        allow delete: if isValidId(fichaCode) &&
+          isValidId(attemptId) &&
+          isVerifiedUser() &&
+          (existing().fichaOwnerUid == request.auth.uid || isAdmin());
+      }
+    }
+
+    match /instructors/{instructorId} {
+      allow get: if isValidId(instructorId) && (isOwner(instructorId) || isAdmin());
+      allow list: if isVerifiedUser() && (resource.data.uid == request.auth.uid || isAdmin());
+
+      allow create: if isValidId(instructorId) &&
+        isOwner(instructorId) &&
+        isValidInstructorProfile(incoming(), instructorId) &&
+        incoming().uid == request.auth.uid &&
+        incoming().email == request.auth.token.email &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(instructorId) &&
+        (isOwner(instructorId) || isAdmin()) &&
+        isValidInstructorProfile(incoming(), instructorId) &&
+        incoming().uid == existing().uid &&
+        incoming().email == request.auth.token.email &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'updatedAt']);
+
+      allow delete: if false;
+    }
+  }
+}

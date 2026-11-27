@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manual de inducción Aprendices · SENA</title>
+    <meta
+      name="description"
+      content="Manual de inducción Aprendices del Servicio Nacional de Aprendizaje (SENA) bajo la metodología de Formación Profesional Integral."
+    />
+    <style>
+      :root {
+        --sena-verde: #39a900;
+        --sena-verde-oscuro: #2b7a0b;
+        --sena-naranja: #fc7323;
+        --sena-azul: #00324d;
+        --sena-fondo: #f7f9f8;
+        --sena-borde: #dce3df;
+        --sena-texto: #14241e;
+        --sena-secundario: #4a5d55;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        background-color: var(--sena-fondo);
+        color: var(--sena-texto);
+        line-height: 1.65;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid var(--sena-naranja);
+        outline-offset: 2px;
+      }
+
+      .band-top {
+        height: 6px;
+        background: linear-gradient(90deg, var(--sena-verde) 0%, var(--sena-verde) 75%, var(--sena-naranja) 75%, var(--sena-naranja) 100%);
+      }
+
+      header.topbar {
+        background: #ffffff;
+        border-bottom: 1px solid var(--sena-borde);
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+
+      .topbar-inner {
+        max-width: 1024px;
+        margin: 0 auto;
+        padding: 0.85rem 1.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .brand-title {
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--sena-azul);
+      }
+
+      .brand-subtitle {
+        font-size: 0.75rem;
+        color: var(--sena-secundario);
+      }
+
+      .topbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.55rem 1rem;
+        border-radius: 0.5rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid transparent;
+      }
+
+      .btn-sena {
+        background-color: var(--sena-verde-oscuro);
+        color: #ffffff;
+        border-left: 4px solid var(--sena-naranja);
+      }
+
+      .btn-sena:hover {
+        background-color: #226108;
+      }
+
+      .btn-outline {
+        background-color: #eef2f0;
+        color: var(--sena-texto);
+        border-color: var(--sena-borde);
+      }
+
+      .btn-outline:hover {
+        background-color: #dce3df;
+      }
+
+      main {
+        max-width: 1024px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem 4rem;
+      }
+
+      .hero {
+        background: #ffffff;
+        border: 1px solid var(--sena-borde);
+        border-top: 4px solid var(--sena-verde);
+        border-radius: 0.75rem;
+        padding: 2rem;
+        margin-bottom: 1.75rem;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--sena-verde-oscuro);
+        border-left: 3px solid var(--sena-naranja);
+        padding-left: 0.5rem;
+        margin-bottom: 0.6rem;
+      }
+
+      h1 {
+        margin: 0 0 0.75rem;
+        font-size: clamp(1.75rem, 3vw, 2.35rem);
+        line-height: 1.15;
+        color: var(--sena-azul);
+      }
+
+      .lead {
+        margin: 0;
+        color: var(--sena-secundario);
+        font-size: 1rem;
+      }
+
+      .pending-box {
+        margin-top: 1.25rem;
+        padding: 1rem 1.25rem;
+        background: #fff7ed;
+        border: 1px solid #fed7aa;
+        border-left: 4px solid var(--sena-naranja);
+        border-radius: 0.5rem;
+        font-size: 0.875rem;
+      }
+
+      .pending-box strong {
+        color: #9a3412;
+      }
+
+      .toc {
+        background: #ffffff;
+        border: 1px solid var(--sena-borde);
+        border-radius: 0.75rem;
+        padding: 1.25rem 1.5rem;
+        margin-bottom: 1.75rem;
+      }
+
+      .toc h2 {
+        margin: 0 0 0.75rem;
+        font-size: 1rem;
+        color: var(--sena-azul);
+      }
+
+      .toc-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 0.5rem 1.25rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        font-size: 0.875rem;
+      }
+
+      .toc-grid a {
+        color: var(--sena-verde-oscuro);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .toc-grid a:hover {
+        text-decoration: underline;
+      }
+
+      section.card {
+        background: #ffffff;
+        border: 1px solid var(--sena-borde);
+        border-radius: 0.75rem;
+        padding: 1.75rem;
+        margin-bottom: 1.5rem;
+      }
+
+      section.card h2 {
+        margin: 0 0 0.9rem;
+        font-size: 1.3rem;
+        color: var(--sena-azul);
+        border-bottom: 1px solid var(--sena-borde);
+        padding-bottom: 0.5rem;
+      }
+
+      section.card h3 {
+        margin: 1.25rem 0 0.45rem;
+        font-size: 1.02rem;
+        color: var(--sena-verde-oscuro);
+      }
+
+      ul,
+      ol {
+        padding-left: 1.3rem;
+        margin: 0.5rem 0 0.75rem;
+      }
+
+      li {
+        margin-bottom: 0.45rem;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1rem;
+        margin-top: 0.75rem;
+      }
+
+      .subcard {
+        background: var(--sena-fondo);
+        border: 1px solid var(--sena-borde);
+        border-radius: 0.5rem;
+        padding: 1rem 1.15rem;
+      }
+
+      .subcard.green {
+        border-top: 3px solid var(--sena-verde);
+      }
+
+      .subcard.orange {
+        border-top: 3px solid var(--sena-naranja);
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 0.85rem;
+        margin-top: 0.75rem;
+      }
+
+      .step-item {
+        background: var(--sena-fondo);
+        border: 1px solid var(--sena-borde);
+        border-left: 4px solid var(--sena-verde);
+        border-radius: 0.5rem;
+        padding: 0.9rem 1rem;
+      }
+
+      .step-item .step-num {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--sena-naranja);
+        text-transform: uppercase;
+      }
+
+      .links-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 0.75rem;
+        margin-top: 0.75rem;
+      }
+
+      .link-tile {
+        display: block;
+        padding: 0.85rem 1rem;
+        background: var(--sena-fondo);
+        border: 1px solid var(--sena-borde);
+        border-radius: 0.5rem;
+        color: var(--sena-azul);
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 600;
+      }
+
+      .link-tile:hover {
+        border-color: var(--sena-verde);
+        background: #ecf7e6;
+      }
+
+      .link-tile span {
+        display: block;
+        font-weight: 400;
+        font-size: 0.78rem;
+        color: var(--sena-secundario);
+        margin-top: 0.2rem;
+      }
+
+      footer {
+        max-width: 1024px;
+        margin: 0 auto 2rem;
+        padding: 0 1.5rem;
+        font-size: 0.8rem;
+        color: var(--sena-secundario);
+      }
+
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+        body {
+          background: #ffffff;
+        }
+        section.card,
+        .hero,
+        .toc {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="band-top"></div>
+
+    <header class="topbar no-print">
+      <div class="topbar-inner">
+        <div class="brand">
+          <svg
+            width="36"
+            height="36"
+            viewBox="0 0 100 100"
+            role="img"
+            aria-label="Logosímbolo del SENA"
+          >
+            <circle cx="50" cy="20" r="10" fill="#39A900" />
+            <path
+              d="M22 46 L50 32 L78 46 L72 56 L55 47 L55 86 L45 86 L45 47 L28 56 Z"
+              fill="#39A900"
+            />
+          </svg>
+          <div>
+            <div class="brand-title">Manual de inducción Aprendices</div>
+            <div class="brand-subtitle">Servicio Nacional de Aprendizaje · SENA</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a href="/" class="btn btn-sena" aria-label="Volver a la página inicial del aplicativo Inducción SENA">
+            Volver al aplicativo Inducción SENA
+          </a>
+          <a href="/Manual_de_induccion_Aprendices.md" download class="btn btn-outline">
+            Descargar versión Markdown (.md)
+          </a>
+          <button type="button" onclick="window.print()" class="btn btn-outline">
+            Imprimir / Guardar PDF
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <span class="eyebrow">Formación Profesional Integral · Competencia 240201530</span>
+        <h1>Manual de inducción Aprendices</h1>
+        <p class="lead">
+          Guía oficial de bienvenida, apropiación institucional, normativa del Reglamento del Aprendiz (Acuerdo 0009 de 2024 y Acuerdo 002 de 2026) y uso paso a paso de la plataforma de Inducción SENA.
+        </p>
+
+        <div class="pending-box">
+          <strong>Datos del Centro y la Cohorte:</strong>
+          <ul>
+            <li><strong>Regional:</strong> [PENDIENTE POR COMPLETAR: seleccionar en el menú flotante territorial de la página inicial]</li>
+            <li><strong>Centro de Formación:</strong> [PENDIENTE POR COMPLETAR: seleccionar Centro de Formación / Sede]</li>
+            <li><strong>Programa de Formación y Ficha:</strong> [PENDIENTE POR COMPLETAR: validar código de ficha asignado por tu Instructor]</li>
+          </ul>
+        </div>
+      </div>
+
+      <nav class="toc" aria-label="Contenido del manual">
+        <h2>Contenido del Manual</h2>
+        <ul class="toc-grid">
+          <li><a href="#sec-bienvenida">1. Bienvenida e Identidad Institucional</a></li>
+          <li><a href="#sec-fpi">2. Dinámica de la Formación Profesional Integral</a></li>
+          <li><a href="#sec-acceso">3. Acceso Inicial: Aprendiz vs. Invitado</a></li>
+          <li><a href="#sec-normativa">4. Derechos, Deberes, Bienestar y Debido Proceso</a></li>
+          <li><a href="#sec-ruta">5. Pasos para Completar la Inducción y Certificarte</a></li>
+          <li><a href="#sec-enlaces">6. Ecosistema Digital y Recursos Oficiales</a></li>
+        </ul>
+      </nav>
+
+      <section id="sec-bienvenida" class="card">
+        <h2>1. Bienvenida e Identidad Institucional</h2>
+        <p>
+          Al ingresar al <strong>SENA</strong> te vinculas a una comunidad educativa pública que articula el conocimiento técnico, el desarrollo humano y el compromiso social con Colombia. En el módulo <strong>01. Identidad SENA</strong> recorrerás cuatro pilares:
+        </p>
+        <ul>
+          <li>
+            <strong>Logosímbolo del SENA:</strong> ubica al <em>Aprendiz</em> en el centro del trazo como gestor de su proyecto de vida. Consulta sus versiones Oficial, Negativo y la retícula proporcional (<em>Planimetría</em> del Manual de Identidad Visual 2024).
+          </li>
+          <li>
+            <strong>Escudo del SENA:</strong> representa los tres grandes sectores productivos del país: el <strong>piñón</strong> (industria), el <strong>caduceo</strong> (comercio y servicios) y el <strong>café</strong> (sector primario y agropecuario).
+          </li>
+          <li>
+            <strong>Bandera Institucional:</strong> lienzo blanco con el escudo centrado, emblema de paz, transparencia ética y convivencia ciudadana.
+          </li>
+          <li>
+            <strong>Himno y Valores del Código de Integridad 2024:</strong> analiza el Coro y las cuatro estrofas del Himno del SENA (junto con el video oficial) y apropia los <strong>7 valores</strong> institucionales: <em>Honestidad, Respeto, Compromiso, Diligencia, Justicia, Solidaridad y Lealtad</em>.
+          </li>
+        </ul>
+      </section>
+
+      <section id="sec-fpi" class="card">
+        <h2>2. Dinámica de la Formación Profesional Integral (FPI)</h2>
+        <p>
+          La formación del SENA se desarrolla bajo el enfoque por <strong>competencias</strong> e integra el saber, el hacer y el ser:
+        </p>
+        <div class="grid-2">
+          <div class="subcard green">
+            <h3>Componentes Curriculares</h3>
+            <ul>
+              <li><strong>Competencias y Resultados de Aprendizaje (RAP):</strong> capacidades y logros definidos en el diseño curricular (en inducción, competencia <code>240201530</code> en la guía <code>GFPI-F-135 V02</code>).</li>
+              <li><strong>Actividades y Evidencias de Aprendizaje:</strong> pruebas de <em>Conocimiento</em>, <em>Desempeño</em> y <em>Producto</em> orientadas por tu <em>Instructor</em>.</li>
+              <li><strong>Juicio Evaluativo:</strong> calificación cualitativa de <strong>APROBADO</strong> o <strong>NO APROBADO</strong> (Art. 36º, Acuerdo 0009 de 2024).</li>
+            </ul>
+          </div>
+          <div class="subcard orange">
+            <h3>Etapas de la Formación</h3>
+            <ul>
+              <li><strong>Etapa Lectiva:</strong> proceso formativo en el <em>Ambiente de Aprendizaje</em> del <em>Centro de Formación</em> y el LMS <strong>Zajuna</strong>.</li>
+              <li><strong>Etapa Productiva:</strong> práctica obligatoria en el sector productivo mediante contrato de aprendizaje, contrato de vínculo formativo, proyecto productivo, vínculo laboral, monitoría o prácticas en economía popular/campesina (Art. 26º literal b).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="sec-acceso" class="card">
+        <h2>3. Acceso Inicial y Selección Territorial</h2>
+        <div class="grid-2">
+          <div class="subcard green">
+            <h3>Ingreso como Aprendiz (Certificable)</h3>
+            <p>
+              Pensado para el <em>Aprendiz</em> matriculado en una cohorte. Valida tu <strong>código de ficha</strong> en el sistema, registra tus nombres completos y documento de identificación, guarda tu progreso en los 4 niveles y habilita el <strong>Certificado de Aprobación</strong> al superar la evaluación con mínimo <strong>75%</strong>.
+            </p>
+          </div>
+          <div class="subcard orange">
+            <h3>Ingreso como Invitado (Revisión libre)</h3>
+            <p>
+              Permite recorrer libremente todos los módulos, recursos y los 4 niveles de evaluación sin código de ficha ni completar el proceso oficial. No guarda historial en ficha ni emite certificado de aprobación.
+            </p>
+          </div>
+        </div>
+        <p style="margin-top: 1rem;">
+          <strong>Menú Flotante Territorial:</strong> en la esquina inferior derecha selecciona tu <strong>Regional</strong> (34 opciones) y tu <strong>Centro de Formación / Sede</strong> (244 registros) para personalizar tus formatos e informes.
+        </p>
+      </section>
+
+      <section id="sec-normativa" class="card">
+        <h2>4. Derechos, Deberes, Bienestar y Debido Proceso</h2>
+        <ul>
+          <li>
+            <strong>Derechos (Art. 5º, Acuerdo 0009 de 2024):</strong> formación profesional gratuita, ajustes razonables, enfoque diferencial, activación del <strong>Protocolo GTH-PR-007 V03</strong> ante violencias basadas en género o acoso sexual (medidas de protección en 5 días hábiles), resultados evaluativos en 8 días hábiles, revisión en <strong>2 días hábiles</strong> y segundo evaluador (Art. 38º).
+          </li>
+          <li>
+            <strong>Deberes y Compromiso (`GFPI-F-015 V.3`):</strong> portar identificación, usar obligatoriamente los <strong>Elementos de Protección Personal (EPP)</strong> en prácticas de riesgo, justificar inasistencias programadas con 1 día de anticipación o fortuitas en los <strong>5 días hábiles siguientes</strong> (Art. 28º), y evitar causales de deserción (3 días continuos o 5 discontinuos en presencial; 20 días sin ingreso a <strong>Zajuna</strong> o 3 citaciones seguidas en virtual).
+          </li>
+          <li>
+            <strong>Bienestar al Aprendiz:</strong> acompañamiento psicosocial, orientación y estrategias de permanencia en tu <em>Centro de Formación</em> (Resolución 1-00459 de 2025).
+          </li>
+          <li>
+            <strong>Debido Proceso y Comité (Acuerdo 002 de 2026):</strong> citación formal en 3 días hábiles, sesión del Comité de Evaluación y Seguimiento con participación del representante de aprendices (voz y voto) y vocero de ficha (voz), decisión motivada de Subdirección y recursos de reposición y apelación.
+          </li>
+        </ul>
+      </section>
+
+      <section id="sec-ruta" class="card">
+        <h2>5. Pasos para Completar la Inducción y Obtener tu Certificado</h2>
+        <div class="steps">
+          <div class="step-item">
+            <div class="step-num">Paso 01 · Contextualizar</div>
+            <strong>Identidad SENA</strong>
+            <p>Explora Símbolos, Himno en YouTube, los 7 Valores e Historia institucional.</p>
+          </div>
+          <div class="step-item">
+            <div class="step-num">Paso 02 · Analizar</div>
+            <strong>Reglamento e Instrumentos</strong>
+            <p>Resuelve los 7 casos prácticos, recorre el Debido Proceso, diligencia las Listas de Chequeo <code>GFPI-F-135 V02</code> y completa el Crucigrama <code>AA3-EV01</code>.</p>
+          </div>
+          <div class="step-item">
+            <div class="step-num">Paso 03 · Sensibilizar</div>
+            <strong>Sala en Vivo</strong>
+            <p>Únete con tu ficha a la sala asignada (<code>SENA01</code> o enlace con <code>?sala=</code>), vota los dilemas éticos y escribe tu compromiso en el muro.</p>
+          </div>
+          <div class="step-item">
+            <div class="step-num">Paso 04 · Evaluar</div>
+            <strong>Evaluación y Certificado</strong>
+            <p>Ingresa en Modo Aprendiz, supera los 4 niveles (12 casos) con mínimo <strong>75%</strong> y abre el enlace dinámico <strong>Certificado de Aprobación</strong>.</p>
+          </div>
+        </div>
+        <div class="pending-box">
+          <strong>Nota sobre certificación oficial:</strong> El certificado generado en línea toma dinámicamente los logos y colores del Manual 2024, tus nombres completos, documento, fecha del día de aprobación, ficha y puntaje. <em>[PENDIENTE POR COMPLETAR: La firma oficial de Coordinación Académica o Subdirección y la plantilla oficial del Centro se aplican al formalizar el registro en SOFÍA Plus.]</em>
+        </div>
+      </section>
+
+      <section id="sec-enlaces" class="card">
+        <h2>6. Ecosistema Digital y Enlaces Oficiales Verificados</h2>
+        <div class="links-grid">
+          <a class="link-tile" href="https://www.sena.edu.co/" target="_blank" rel="noopener noreferrer">
+            Portal Institucional SENA
+            <span>Información oficial, sedes y noticias</span>
+          </a>
+          <a class="link-tile" href="https://zajuna.sena.edu.co/" target="_blank" rel="noopener noreferrer">
+            LMS Zajuna
+            <span>Ambiente Virtual de Aprendizaje vigente</span>
+          </a>
+          <a class="link-tile" href="https://portal.senasofiaplus.edu.co/" target="_blank" rel="noopener noreferrer">
+            Portal SOFÍA Plus
+            <span>Matrícula, novedades y certificados</span>
+          </a>
+          <a class="link-tile" href="https://betowa.sena.edu.co/oferta" target="_blank" rel="noopener noreferrer">
+            Betowa · Oferta Educativa
+            <span>Programas titulados y complementarios</span>
+          </a>
+          <a class="link-tile" href="https://normograma.sena.edu.co/" target="_blank" rel="noopener noreferrer">
+            Normograma SENA
+            <span>Acuerdos, resoluciones y circulares</span>
+          </a>
+          <a class="link-tile" href="https://compromiso.sena.edu.co/" target="_blank" rel="noopener noreferrer">
+            Sistema CompromISO
+            <span>Formatos y guías del SIGA</span>
+          </a>
+          <a class="link-tile" href="https://biblioteca.sena.edu.co/" target="_blank" rel="noopener noreferrer">
+            Sistema de Bibliotecas SENA
+            <span>Bases de datos y libros digitales</span>
+          </a>
+          <a class="link-tile" href="https://agenciapublicadeempleo.sena.edu.co/" target="_blank" rel="noopener noreferrer">
+            Agencia Pública de Empleo (APE)
+            <span>Registro obligatorio para certificación</span>
+          </a>
+          <a class="link-tile" href="https://www.youtube.com/watch?v=PvwEJWhSjYE" target="_blank" rel="noopener noreferrer">
+            Himno del SENA (YouTube)
+            <span>Video institucional oficial</span>
+          </a>
+          <a class="link-tile" href="https://www.youtube.com/watch?v=CUklUlB-LbM" target="_blank" rel="noopener noreferrer">
+            Video: Inducción para Aprendices SENA
+            <span>Presentación audiovisual en YouTube</span>
+          </a>
+        </div>
+        <div style="margin-top: 1.25rem; border: 1px solid var(--sena-borde); border-radius: 0.5rem; overflow: hidden; background: #0e1915;">
+          <iframe
+            style="width: 100%; aspect-ratio: 16 / 9; border: 0; display: block;"
+            src="https://www.youtube.com/embed/CUklUlB-LbM"
+            title="Inducción para Aprendices SENA"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--sena-secundario);">
+          [REVISAR / COMPLETAR: Confirma con tu Instructor el cronograma específico de la semana de inducción y el enlace a tu ficha en Zajuna.]
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      Servicio Nacional de Aprendizaje · SENA · Manual de inducción Aprendices ubicado en la raíz del proyecto (`/Manual_de_induccion_Aprendices.html` y `/Manual_de_induccion_Aprendices.md`).
+    </footer>
+  </body>
+</html>

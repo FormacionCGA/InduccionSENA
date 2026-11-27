@@ -1,0 +1,6 @@
+{
+  "name": "Inducción SENA — Reglamento, Identidad y Sensibilización",
+  "description": "Prototipo interactivo para instructores y aprendices SENA orientado a la apropiación del Reglamento del Aprendiz, la Identidad Institucional, evaluación diagnóstica y sensibilización en tiempo real.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
